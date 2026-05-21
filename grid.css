@@ -1,0 +1,62 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+}
+
+/* LAYOUT UTAMA - grid-template-areas */
+.page-layout {
+    display: grid;
+    grid-template-areas: 'header header header' 'sidebar content widgets' 'footer footer footer';
+    grid-template-columns: 220px 1fr 240px;
+    /* sidebar | konten | widget */
+    grid-template-rows: auto minmax(80vh, auto) auto;
+    min-height: 100vh;
+}
+
+/* Hubungkan elemen ke area */
+.site-header {
+    grid-area: header;
+}
+
+.sidebar {
+    grid-area: sidebar;
+}
+
+.main-content {
+    grid-area: content;
+}
+
+.widget-area {
+    grid-area: widgets;
+}
+
+.site-footer {
+    grid-area: footer;
+}
+
+/* HEADER */
+.site-header {
+    display: flex;
+    /* flex di dalam grid! */
+    justify-content: space-between;
+    align-items: center;
+    background: #1e293b;
+    color: #fff;
+    padding: 20px 32px;
+}
+
+.header-nav {
+    display: flex;
+    gap: 20px;
+}
+
+.header-nav a {
+    color: #94a3b8;
+    text-decoration: none;
+}
